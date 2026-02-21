@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guías HTML y css</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            /*text-align: center;*/
+            color: #333;
+        }
+        p {
+            color: #666;
+        }
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        td:first-child {
+            /*font-weight: bold;*/
+        }
+        tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+        .f-2{
+            font-size: 1.5rem;
+        }
+        .bg-gray{
+            background-color: #f5f5f5;
+        }
+        header {
+            background-color: #546e7a;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        header h2{
+            color: #fff;
+        }
+        nav {
+            display: flex;
+            background-color: #b2dfdb;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a{
+            background-color: #777;
+            color: #fff;
+            padding: 10px 20px;
+            margin: 0 5px;
+            text-decoration: none;
+            border: none;
+        }
+        nav a:hover{
+            background-color: #212121;
+        }
+        main {
+            background-color: #d7ccc8;
+            padding: 20px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+        aside {
+            background-color: #eee;
+            padding: 10px;
+            width: 20%;
+            flex-basis: 45%;
+            
+        }
+        article {
+            background-color: #f9f9f9;
+            padding: 10px;
+            width: 75%;
+            flex-basis: 45%;
+
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        .box-border, .box-content, .box-margin{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        text-align: center;
+        background-color: #e0e0e0;
+        flex-grow: 1;
+    }
+    .box-border{
+        border: solid 2px green;
+    }
+
+    .box-margin{
+        background-color: #f0f0f0;
+        min-width: 650px;
+        padding: 1rem;
+    }
+    
+    .content{
+        background-color: #f0f0f0;
+        flex-grow: 1;
+        font-size: 1.5rem;
+        align-content: center;
+    }
+    .vertical-text{
+        writing-mode: vertical-rl;
+    }
+    .width-100{
+        width: 100%;
+    }
+
+    .margin-left{
+        margin-left: 1rem;
+    }
+    .margin-right{
+        margin-right: 1rem;
+    }
+    .color-green
+    {
+    color: green;
+    }
+    .color-blue{
+        color: skyblue;
+    }
+    .align-content{
+        align-content: center;
+    }
+
+        .result-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+            border: 1px solid #64b5f6;
+            padding: 10px;
+        }
+
+        .result-container div {
+            border: 1px solid #000;
+            padding: 8px;
+            margin: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Guía de referencia de etiquetas HTML y CSS</h1>
+        <ul>
+            <h3>HTML</h3>
+            <li><a href="#etiquetasEncabezadosTexto">Etiquetas para encabezados y Texto</a></li>
+            <li><a href="#etiquetasImagenes">Etiquetas para Imágenes</a></li>
+            <li><a href="#etiquetasHipervinculos">Etiqueta para Hipervinculos</a></li>
+            <li><a href="#etiquetasAudioVideo">Etiquetas para audio y video</a></li>
+            <li><a href="#etiquetasListas">Etiquetas para listas</a></li>
+            <li><a href="#etiquetasTablas">Etiquetas para tablas</a></li>
+            <li><a href="#etiquetasSemanticasSecciones">Etiquetas semánticas para agrupar contenido</a></li>
+            <li><a href="#estructuraBasicaInicial">Estructura Basica Inicial</a></li>
+            <li><a href="#ModeloDeCaja">Modelo de caja (Box Model)</a></li>
+            <li><a href="https://htmlreference.io/" target="_blank">Guia HTML en la web</a></li>
+            <h3>CSS</h3>
+            <li><a href="#sintaxisBasicaCss">Sintaxis basica de una regla en css</a></li>
+            <li><a href="#selectoresBasicosCss">Selectores basicos en css</a></li>
+            <li><a href="#propiedadesCssDimensiones">Propiedades CSS para dimensiones</a></li>
+            <li><a href="#propiedadesCssTexto">Propiedades CSS para texto</a></li>
+            <li><a href="#propiedadesCssFondos">Propiedades CSS para fondos</a></li>
+            <li><a href="#propiedadesCssFuentes">Propiedades CSS para fuentes</a></li>
+            <li><a href="#propiedadesCssBordesMargenesContornos">Propiedades CSS para Bordes y margenes</a></li>
+            <li><a href="#propiedadesCssListasTablas">Propiedades para listas, tablas y enlaces</a></li>
+            <li><a href="#propiedadesCssFlexbox">Propiedades CSS para Flexbox</a></li>
+            <li><a href="#ejemplosUsoFlexbox">Ejemplos de uso de la propiedades CSS de Flexbox</a></li>
+            <li><a href="https://cssreference.io/" target="_blank">Guia CSS en la web</a></li>
+            <li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">Guia flexbox en la web</a></li>
+            <li><a href="https://htmlcolorcodes.com/es/" target="_blank">códigos de colores en la web</a></li>
+        </ul>
+    </div>
+    <hr>
+
+    <div class="container">
+        <h2 id="etiquetasEncabezadosTexto">Etiquetas para encabezados y Texto</h2>
+        
+        <table>
+            <tr>
+                <th>Etiqueta</th>
+                <th>Definición</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td>&lt;h1&gt; ... &lt;/h1&gt; - &lt;h6&gt; ... &lt;/h6&gt;</td>
+                <td>Define encabezados de nivel 1 al 6, siendo &lt;h1&gt; el más importante y &lt;h6&gt; el menos importante.</td>
+                <td>
+                    &lt;h1&gt;Título principal&lt;/h1&gt;<br>
+                    &lt;h2&gt;Subtítulo&lt;/h2&gt;<br>
+                    &lt;h3&gt;Sub-subtítulo&lt;/h3&gt;
+                </td>
+            </tr>
+            <tr>
+                <td>&lt;p&gt;</td>
+                <td>Define un párrafo de texto.</td>
+                <td>&lt;p&gt;Este es un párrafo de ejemplo.&lt;/p&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;b&gt;</td>
+                <td>Define texto en negrita.</td>
+                <td>&lt;b&gt;Texto en negrita&lt;/b&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;i&gt;</td>
+                <td>Define texto en cursiva.</td>
+                <td>&lt;i&gt;Texto en cursiva&lt;/i&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;u&gt;</td>
+                <td>Define texto subrayado.</td>
+                <td>&lt;u&gt;Texto subrayado&lt;/u&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;mark&gt;</td>
+                <td>Define texto resaltado.</td>
+                <td>&lt;mark&gt;Texto resaltado&lt;/mark&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;sub&gt;</td>
+                <td>Define texto subíndice.</td>
+                <td>&lt;sub&gt;Texto subíndice&lt;/sub&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;sup&gt;</td>
+                <td>Define texto superíndice.</td>
+                <td>&lt;sup&gt;Texto superíndice&lt;/sup&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;blockquote&gt;</td>
+                <td>Define una sección de texto citado de otra fuente.</td>
+                <td>&lt;blockquote&gt;Texto citado&lt;/blockquote&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;cite&gt;</td>
+                <td>Define el título de una obra citada.</td>
+                <td>&lt;cite&gt;Título de la obra&lt;/cite&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;span&gt;</td>
+                <td>Define una sección de texto con estilo propio.</td>
+                <td>&lt;span style="color: red;"&gt;Texto con estilo propio&lt;/span&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;br&gt;</td>
+                <td>Inserta un salto de línea.</td>
+                <td>Primera línea&lt;br&gt;Segunda línea</td>
+            </tr>
+            <tr>
+                <td>&lt;hr&gt;</td>
+                <td>Define un cambio temático en el contenido.(agrega una linea horizontal)</td>
+                <td>Contenido antes del hr&lt;hr&gt;Contenido después del hr</td>
+            </tr>
+        </table>
+        <a href=" ">Inicio</a>
+    </div>
+    <hr>
+    
+      <div class="container">
+        <h2 id="etiquetasImagenes">Etiquetas para Imágenes</h2>
+        
+        <table>
+            <tr>
+                <th>Etiqueta</th>
+                <th>Definición</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td>&lt;img&gt;</td>
+                <td>La etiqueta img nos permite incrustar imágenes en nuestro documento html.</td>
+                <td><b>&lt;img</b> src="imagen.jpg" alt="Descripción de la imagen"<b>&gt;</b> <br>
+                <p>En el atributo <b>src</b> se define la ruta donde se encuentra la imagen.</p>
+                <p>Formatos de imágenes aceptados en la web:</p>
+                <ul>
+                    <li>jpg / jpeg</li>
+                    <li>png</li>
+                    <li>gif</li>
+                    <li>Svg</li>
+                    <li>Webp</li>
+                </ul>
+                <p>sitios donde puedes descargar imágenes, ilustraciones, videos, etc. libres de derechos de
+                autor:</p>
+                <ul>
+                    <li><a href="https://unsplash.com" target="_blank">https://unsplash.com/</a></li>
+                    <li><a href="https://www.pexels.com/es-es/" target="_blank">https://www.pexels.com/es-es/</a></li>
+                    <li><a href="https://undraw.co/illustrations" target="_blank">https://undraw.co/illustrations</a></li>
+                    <li><a href="https://pixabay.com/es/" target="_blank">https://pixabay.com/es/</a></li>
+                </ul>
+ 
+                </td>
+            </tr>
+            <tr>
+                <td>&lt;figure&gt; <br> &lt;figcaption&gt;</td>
+                <td>Define una figura con una leyenda.</td>
+                <td>
+                    &lt;figure&gt;<br>
+                    &nbsp;&nbsp;&lt;img src="imagen1.jpg" alt="Descripción de la imagen"&gt;<br>
+                    &nbsp;&nbsp;&lt;figcaption&gt;Leyenda de la imagen&lt;/figcaption&gt;<br>
+                    &lt;/figure&gt;
+                </td>
+            </tr>
+            <tr>
+                <td>&lt;svg&gt;</td>
+                <td>Define una imagen vectorial.</td>
+                <td>
+                    &lt;svg width="100" height="100"&gt;<br>
+                    &nbsp;&nbsp;&lt;circle cx="50" cy="50" r="40" stroke="black" stroke-width="3" fill="red" /&gt;<br>
+                    &lt;/svg&gt;
+                </td>
+            </tr>
+        </table>
+        <a href="">Inicio</a>
+    </div>
+    <hr>
+
+    <div class="container">
+        <h2 id="etiquetasHipervinculos">Etiquetas para Hipervínculos</h2>
+        
+        <table>
+            <tr>
+                <th>Etiqueta</th>
+                <th>Definición</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td>&lt;a&gt;</td>
+                <td>Define un hipervínculo.</td>
+                <td><b>&lt;a</b> href="https://www.ejemplo.com"<b> &gt;</b> Texto del enlace  <b>&lt;/a&gt;</b> 
+                    <br>
+                    <p>En el atributo <b>href</b> colocamos la url del enlace que queremos vincular.</p>
+                    <p>El atributo <b>target</b> con el valor _blank permite abrir el enlace en una nueva pestaña, esto es muy
+                    útil cuando tenemos enlaces hacia sitios externos y redes sociales.
+                </td></p>
+            </tr>
+        </table>
+        <a href=" ">Inicio</a>
+    </div>
+    <hr>
+
+     <div class="container">
+        <h2 id="etiquetasAudioVideo">Etiquetas para Audio y Video</h2>
+        
+        <table>
+            <tr>
+                <th>Etiqueta</th>
+                <th>Definición</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td>&lt;audio&gt;</td>
+                <td>Define un elemento de audio en el documento.</td>
+                <td>
+                    &lt;audio src="cancion.mp3" type="audio/mpeg"&gt; &lt;/audio&gt;<br>
+                    <p>En el atributo <b>src</b> 
+                    se define la ruta donde se encuentra el archivo multimedia.</p>
+                    <p>El atributo <b>controls</b> permite visualizar los controles de reproducción del elemento
+                    multimedia.</p>
+                    <p>El atributo <b>preload</b> permite que se precargue el elemento multimedia, cuando se
+                    cargue el documento html en el navegador.</p>
+                    <p>El atributo <b>poster</b> define una imagen previa que se visualizara antes de reproducir el
+                    video.</p>
+                </td>
+            </tr>
+            <tr>
+                <td>&lt;video&gt;</td>
+                <td>Define un elemento de video en el documento.</td>
+                <td>
+                    &lt;video width="320" height="240"
+                    src="pelicula.mp4" type="video/mp4"&gt;
+                    &lt;/video&gt;
+                </td>
+            </tr>
+        </table>
+        <a href=" ">Inicio</a>
+    </div>
+    <hr>
+
+    <div class="container">
+        <h2 id="etiquetasListas">Etiquetas para Listas</h2>
+        
+        <table>
+            <tr>
+                <th>Etiqueta</th>
+                <th>Definición</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td>&lt;ul&gt;</td>
+                <td>Define una lista desordenada.</td>
+                <td>
+                    <b>&lt;ul&gt;</b><br>
+                    &nbsp;&nbsp;&lt;li&gt;Elemento 1&lt;/li&gt;<br>
+                    &nbsp;&nbsp;&lt;li&gt;Elemento 2&lt;/li&gt;<br>
+                    &nbsp;&nbsp;&lt;li&gt;Elemento 3&lt;/li&gt;<br>
+                    <b>&lt;/ul&gt;</b>
+                </td>
+            </tr>
+            <tr>
+                <td>&lt;ol&gt;</td>
+                <td>Define una lista ordenada.</td>
+                <td>
+                    <b>&lt;ol&gt;</b><br>
+                    &nbsp;&nbsp;&lt;li&gt;Elemento 1&lt;/li&gt;<br>
+                    &nbsp;&nbsp;&lt;li&gt;Elemento 2&lt;/li&gt;<br>
+                    &nbsp;&nbsp;&lt;li&gt;Elemento 3&lt;/li&gt;<br>
+                    <b>&lt;/ol&gt;</b>
+                </td>
+            </tr>
+            <tr>
+                <td>&lt;li&gt;</td>
+                <td>Define los elementos dentro de una lista desordenada u ordenada.</td>
+                <td>
+                    &lt;ul&gt;<br>
+                    &nbsp;&nbsp;<b>&lt;li&gt;</b>Elemento 1 <b>&lt;/li&gt;</b><br>
+                    &nbsp;&nbsp;<b>&lt;li&gt;</b>Elemento 2 <b>&lt;/li&gt;</b><br>
+                    &nbsp;&nbsp;<b>&lt;li&gt;</b>Elemento 3 <b>&lt;/li&gt;</b><br>
+                    &lt;/ul&gt;
+                </td>
+            </tr>
+        
+        </table>
+        <a href=" ">Inicio</a>
+    </div>
+    <hr>
+
+    <div class="container">
+        <h2 id="etiquetasTablas">Etiquetas para Tablas</h2>
+        
+        <table>
+            <tr>
+                <th>Etiqueta</th>
+                <th>Definición</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td>&lt;table&gt;</td>
+                <td>Define una tabla HTML.</td>
+                <td>
+                    <b>&lt;table&gt;</b><br>
+                    &nbsp;&nbsp;&lt;tr&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Celda 1&lt;/td&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Celda 2&lt;/td&gt;<br>
+                    &nbsp;&nbsp;&lt;/tr&gt;<br>
+                    <b>&lt;/table&gt;</b>
+                </td>
+            </tr>
+            <tr>
+                <td>&lt;tr&gt;</td>
+                <td>Define una fila en una tabla HTML.</td>
+                <td>
+                    &lt;table&gt;<br>
+                    <b>&nbsp;&nbsp;&lt;tr&gt;</b><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Celda 1&lt;/td&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;Celda 2&lt;/td&gt;<br>
+                    <b>&nbsp;&nbsp;&lt;/tr&gt;</b><br>
+                    &lt;/table&gt;
+                </td>
+            </tr>
+            <tr>
+                <td>&lt;th&gt;</td>
+                <td>Define una celda de encabezado en una fila de una tabla HTML.</td>
+                <td>
+                    &lt;table&gt;<br>
+                    &nbsp;&nbsp;&lt;tr&gt;<br>
+                    <b>&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;</b>Encabezado 1 <b>&lt;/th&gt;</b><br>
+                    <b>&nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;</b>Encabezado 2 <b>&lt;/th&gt;</b><br>
+                    &nbsp;&nbsp;&lt;/tr&gt;<br>
+                    &lt;/table&gt;
+                </td>
+            </tr>
+            <tr>
+                <td>&lt;td&gt;</td>
+                <td>Define una celda en una fila de una tabla HTML.</td>
+                <td>
+                    &lt;table&gt;<br>
+                    &nbsp;&nbsp;&lt;tr&gt;<br>
+                    <b>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;</b>Celda 1 <b>&lt;/td&gt;</b><br>
+                    <b>&nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;</b>Celda 2 <b>&lt;/td&gt;</b><br>
+                    &nbsp;&nbsp;&lt;/tr&gt;<br>
+                    &lt;/table&gt;
+                </td>
+            </tr>
+            
+        </table>
+        <a href=" ">Inicio</a>
+    </div>
+    <hr>
+
+    <div class="container">
+        <h2 id="etiquetasSemanticasSecciones">Etiquetas Semánticas para definir o agrupar secciones</h2>
+        
+        <table>
+            <tr>
+                <th>Etiqueta</th>
+                <th>Definición</th>
+                <th>Ejemplo</th>
+            </tr>
+            <tr>
+                <td>&lt;header&gt;</td>
+                <td>Define la cabecera de una página web o de una sección.</td>
+                <td><b>&lt;header&gt;</b><br>...Contenido del encabezado...<br><b>&lt;/header&gt;</b></td>
+            </tr>
+            <tr>
+                <td>&lt;footer&gt;</td>
+                <td>Define el pie de una página web o de una sección.</td>
+                <td><b>&lt;footer&gt;</b><br>...Contenido del pie...<br><b>&lt;/footer&gt;</b></td>
+            </tr>
+            
+                <td>&lt;nav&gt;</td>
+                <td>Define una sección de navegación o un menu de navegación.</td>
+                <td><b>&lt;nav&gt;</b><br>...Enlaces de navegación...<br><b>&lt;/nav&gt;</b></td>
+            </tr>
+            <tr>
+                <td>&lt;article&gt;</td>
+                <td>Define un contenido independiente y autónomo que puede ser reutilizado o distribuido por sí mismo.</td>
+                <td><b>&lt;article&gt;</b><br>...Contenido del artículo...<br><b>&lt;/article&gt;</b></td>
+            </tr>
+            <tr>
+                <td>&lt;section&gt;</td>
+                <td>Define una sección en un documento.</td>
+                <td><b>&lt;section&gt;</b><br>...Contenido de la sección...<br><b>&lt;/section&gt;</b></td>
+            </tr>
+            <tr>
+                <td>&lt;aside&gt;</td>
+                <td>Define un contenido que es secundario o complementario al contenido principal, como barras laterales o notas de pie.</td>
+                <td><b>&lt;aside&gt;</b><br>...Contenido adicional...<br><b>&lt;/aside&gt;</b></td>
+            </tr>
+            <tr>
+                <td>&lt;main&gt;</td>
+                <td>Define el contenido principal de la página web, al igual que el h1, solo debe haber 1 por documento.</td>
+                <td><b>&lt;main&gt;</b><br>...Contenido principal...<br><b>&lt;/main&gt;</b></td>
+            </tr>
+            
+                <td>&lt;div&gt;</td>
+                <td>Es una etiqueta contenedora de bloque genérica que no tiene semántica</td>
+                <td><b>&lt;div&gt;</b><br>...Contenido ...<br><b>&lt;/div&gt;</b></td>
+            </tr>
+        </table>
+        <a href=" ">Inicio</a>
+    </div>
+<div class="container">
+            <h2>Ejemplo de maquetacion web utilizando etiquetas semánticas</h2>  
+            <table >
+                <thead>
+            <tr>
+                <th>Código HTML</th>
+                <th>Código CSS</th>
+                <th>Resultado Visual</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <pre>
+    &lt;header&gt;
+        &lt;h1&gt;Maquetación Web con Etiquetas Semánticas&lt;/h1&gt;
+    &lt;/header&gt;
+                    </pre>
+                </td>
+                <td>
+                    <pre>
+
+    header {
+        background-color: #546e7a;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+    }
+                    </pre>
+                </td>
+                <td>
+                    <!-- Resultado visual -->
+                    <header>
+                        <h2>Maquetación Web con Etiquetas Semánticas</h2>
+                    </header>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <pre>
+    &lt;nav&gt;
+        &lt;a href=""&gt;Inicio&lt;/a&gt;
+        &lt;a href=""&gt;Acerca de&lt;/a&gt;
+        &lt;a href=""&gt;Contacto&lt;/a&gt;
+    &lt;/nav&gt;
+                    </pre>
+                </td>
+                <td>
+                    <pre>
+    nav {
+        display: flex;
+        background-color: #b2dfdb;
+        padding: 10px;
+        text-align: center;
+    }
+
+    nav a{
+        background-color: #777;
+        color: #fff;
+        padding: 10px 20px;
+        margin: 0 5px;
+        text-decoration: none;
+    }
+    nav a:hover{
+            background-color: #212121;
+    }
+                    </pre>
+                </td>
+                <td>
+                    <!-- Resultado visual -->
+                    <nav>
+                        <a href="">Inicio</a>
+                        <a href="">Acerca de</a>
+                        <a href="">Contacto</a>
+                    </nav>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <pre>
+    &lt;main&gt;
+        &lt;aside&gt;
+            &lt;h2&gt;Aside&lt;/h2&gt;
+            &lt;p&gt;Contenido del aside...&lt;/p&gt;
+        &lt;/aside&gt;
+        
+        &lt;article&gt;
+            &lt;h2&gt;Article&lt;/h2&gt;
+            &lt;p&gt;Contenido del article...&lt;/p&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+                    </pre>
+                </td>
+                <td>
+                    <pre>
+     main {
+        background-color: #d7ccc8;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 20px;
+    }
+    aside {
+        background-color: #eee;
+        padding: 10px;
+        width: 20%;
+    }
+    article {
+        background-color: #f9f9f9;
+        padding: 10px;
+        width: 75%;
+    }
+                    </pre>
+                </td>
+                <td>
+                    <!-- Resultado visual -->
+                    <main>
+                        <aside>
+                            <h2>Aside</h2>
+                            <p>Contenido del aside...</p>
+                        </aside>
+                        
+                        <article>
+                            <h2>Article</h2>
+                            <p>Contenido del article...</p>
+                        </article>
+                    </main>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <pre>
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; 2024 Ejemplo de Maquetación Web&lt;/p&gt;
+    &lt;/footer&gt;
+                    </pre>
+                </td>
+                <td>
+                    <pre>
+    footer {
+        background-color: #333;
+        color: #fff;
+        padding: 20px;
+        text-align: center;
+    }
+                    </pre>
+                </td>
+                <td>
+                    <!-- Resultado visual -->
+                    <footer>
+                        <p>&copy; 2024 Ejemplo de Maquetación Web</p>
+                    </footer>
+                </td>
+            </tr>
+        </tbody>
+            </table>
+            <a href=" ">Inicio</a>
+</div>
+    <hr>
+
+    <div class="container">
+        <h2 id="estructuraBasicaInicial">Estructura Básica Inicial de una Página Web</h2>  
+        <table class="">
+            <tr>
+                <td>Codigo HTML:<br><br>
+                    <pre class="">
+                    &lt;!DOCTYPE html&gt;<br>
+                    &lt;html lang="es"&gt;<br>
+                    &nbsp;&nbsp;&lt;head&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;meta charset="UTF-8"&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Título de la Página&lt;/title&gt;<br>
+                    &nbsp;&nbsp;&lt;/head&gt;<br>
+                    &nbsp;&nbsp;&lt;body&gt;<br><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Contenido de la página --&gt;<br><br>
+                    &nbsp;&nbsp;&lt;/body&gt;<br>
+                    &lt;/html&gt;
+                    </pre>
+                </td>  
+                
+            </tr>
+        </table>
+        <a href=" ">Inicio</a>
+    </div>
+    <hr>
+
+
+    <div class="container">
+        <h2 id="ModeloDeCaja">Modelo de caja (box model)</h2>
+        <p>El modelo de caja en CSS define cómo se representan y se manipulan los elementos HTML. Cada elemento HTML se considera una caja rectangular, y el modelo de caja especifica cómo se calculan el ancho, alto, relleno (padding), borde (border) y margen (margin) de esta caja.</p>  
+        <table class="">
+            <h3>Ejemplo del modelo de caja</h3>
+            <tr>
+                <td>Codigo HTML:<br><br>
+                    <section class="box-margin">
+
+                        <span class="width-100 text-center color-blue">margin-top</span>
+                        <span class="vertical-text color-blue">margin-left</span>
+                        <!-- inicia la caja contenedora del borde -->
+                        <section class="box-border ">
+                            <p class="width-100 color-green">border-top</p>
+                            <span class="vertical-text margin-right color-green">border-left</span>
+                            <section class="box-content">
+                                <!-- inicia caja contenedora del contenido -->
+                                <p class="width-100">padding-top</p>
+                                <span class="vertical-text">padding-left</span>
+                                <span class="content"><b>contenido (content)</b></span>
+                                <span class="vertical-text">padding-right</span>
+                                <p class="width-100">padding-bottom</p>
+                                <!-- termina caja contenedora del contenido -->
+                            </section>
+
+                            <span class="vertical-text margin-left color-green">border-right</span>
+                            <p class="width-100 color-green">border-bottom</p>
+                        </section>
+                        <!-- termina la caja contenedora del borde -->
+                        <span class="vertical-text color-blue">margin-right</span>
+
+                        <p class="width-100 color-blue">margin-bottom</p>
+                        
+                    </section>
+                </td>  
+                
+            </tr>
+        </table>
+        <a href=" ">Inicio</a>
+    </div>
+    <hr>
+     <div class="container">
+        <h2 id="sintaxisBasicaCss">Sintaxis basica de una regla css</h2>
+         <p>Hojas de Estilo en Cascada (Cascading Style Sheets), es un lenguaje de diseño utilizado para aplicar estilos a los elementos HTML en una página web. Esto incluye el diseño, los colores, las fuentes, los márgenes, el espaciado y otros aspectos visuales.</p>
+         <table>
+            <tr>
+                <th>Sintaxis</th>
+            </tr>
+            <tr>
+                <td>
+                selector { <br>    
+                &nbsp;&nbsp;&nbsp;&nbsp;propiedad: valor;<br>
+                }
+                </td>
+            </tr>
+        </table>
+        <a href=" ">Inicio</a>
+    </div>
+    <hr>
+
+    <div class="container">
+        <h2 id="selectoresBasicosCss">Selectores basicos en CSS</h2>
+        <table>
+            <tr>
+                <th>Tipo de Selector</th>
+                <th>Ejemplo de HTML</th>
+                <th>CSS de Ejemplo</th>
+            </tr>
+            <tr>
+                <td>Selector de Etiquetas</td>
+                <td>&lt;div&gt; ...contenido... &lt;/div&gt;</td>
+                <td><b>div</b> { <br>&nbsp;&nbsp;&nbsp; background: blue; <br>}</td>
+            </tr>
+            <tr>
+                <td>Selector de Clase</td>
+                <td>&lt;p class="parrafo"&gt;...texto...&lt;/p&gt;</td>
+                <td><b>.parrafo</b> { <br>&nbsp;&nbsp;&nbsp; font-size: 16px; <br> }</td>
+            </tr>
+            <tr>
+                <td>Selector de ID</td>
+                <td>&lt;span id="destacado"&gt;  &lt;/span&gt;</td>
+                <td><b>#destacado</b> {<br>&nbsp;&nbsp;&nbsp; font-weight: bold; <br>}</td>
+            </tr>
+            <tr>
+                <td>Selector Universal</td>
+                <td>Cualquier elemento HTML</td>
+                <td><b>*</b> {<br>&nbsp;&nbsp;&nbsp; margin: 0; <br>&nbsp;&nbsp;&nbsp; padding: 0; <br> }</td>
+            </tr>
+            <tr>
+                <td>Pseudoclases</td>
+                <td>&lt;a href="#"&gt;   Enlace   &lt;/a&gt;</td>
+                <td><b>a:hover</b>a:hover {<br>&nbsp;&nbsp;&nbsp; text-decoration: underline;<br> }</td>
+            </tr>
+            <tr>
+                <td>Selector Descendiente</td>
+                <td>&lt;div&gt;&lt;p&gt;Texto&lt;/p&gt;&lt;/div&gt;</td>
+                <td>div p { color: red; }</td>
+            </tr>
+        </table>
+         <a href=" ">Inicio</a>
+    </div>
+    <hr>
+
+
+    <div class="container">
+        <h2 id="propiedadesCssDimensiones">Propiedades CSS para Dimensiones</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad y Valores</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>width:</strong> valor (px, %, em, rem, vw, vh) | auto | initial | inherit;</td>
+              <td>Establece el ancho de un elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>height:</strong> valor (px, %, em, rem, vw, vh) | auto | initial | inherit;</td>
+              <td>Establece la altura de un elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>max-width:</strong> valor (px, %, em, rem, vw, vh) | none | initial | inherit;</td>
+              <td>Establece la anchura máxima de un elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>max-height:</strong> valor (px, %, em, rem, vw, vh) | none | initial | inherit;</td>
+              <td>Establece la altura máxima de un elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>min-width:</strong> valor (px, %, em, rem, vw, vh) | initial | inherit;</td>
+              <td>Establece la anchura mínima de un elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>min-height:</strong> valor (px, %, em, rem, vw, vh) | initial | inherit;</td>
+              <td>Establece la altura mínima de un elemento.</td>
+            </tr>
+          </tbody>
+        </table>
+          <a href="">Inicio</a>
+          <hr>
+
+        <h2 id="propiedadesCssTexto">Propiedades CSS para Texto</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad y Valores</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>color:</strong> valor de color (nombre, hexadecimal, RGB, RGBA)</td>
+              <td>Establece el color del texto.</td>
+            </tr>
+            <tr>
+              <td><strong>font-family:</strong> nombre de la fuente | familia genérica</td>
+              <td>Establece la fuente del texto.</td>
+            </tr>
+            <tr>
+              <td><strong>font-size:</strong> valor de tamaño (px, em, %, etc.)</td>
+              <td>Establece el tamaño de la fuente del texto.</td>
+            </tr>
+            <tr>
+              <td><strong>font-weight:</strong> normal | bold | bolder | lighter | valor numérico</td>
+              <td>Establece el peso de la fuente del texto.</td>
+            </tr>
+            <tr>
+              <td><strong>text-align:</strong> left | right | center | justify</td>
+              <td>Establece la alineación del texto dentro de su contenedor.</td>
+            </tr>
+            <tr>
+              <td><strong>text-decoration:</strong> none | underline | overline | line-through</td>
+              <td>Establece la decoración del texto.</td>
+            </tr>
+            <tr>
+              <td><strong>line-height:</strong> valor numérico | normal | porcentaje</td>
+              <td>Establece la altura de línea del texto.</td>
+            </tr>
+            <tr>
+              <td><strong>letter-spacing:</strong> valor numérico | normal</td>
+              <td>Establece el espaciado entre caracteres del texto.</td>
+            </tr>
+            <tr>
+              <td><strong>word-spacing:</strong> valor numérico | normal</td>
+              <td>Establece el espaciado entre palabras del texto.</td>
+            </tr>
+            <tr>
+              <td><strong>text-transform:</strong> none | capitalize | uppercase | lowercase</td>
+              <td>Transforma el texto en mayúsculas, minúsculas, o capitalizado.</td>
+            </tr>
+            <tr>
+              <td><strong>text-shadow:</strong> valor de sombra (offset-x offset-y blur-radius color)</td>
+              <td>Agrega una sombra al texto.</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="">Inicio</a>
+        <hr>
+
+        <h2 id="propiedadesCssFondos">Propiedades CSS para Fondos</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad y Valores</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>background-color:</strong> valor de color (nombre, hexadecimal, RGB, RGBA)</td>
+              <td>Establece el color de fondo de un elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>background-image:</strong> url('ruta/imagen.jpg');</td>
+              <td>Establece una imagen como fondo de un elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>background-repeat:</strong> repeat | repeat-x | repeat-y | no-repeat;</td>
+              <td>Especifica cómo se repite una imagen de fondo.</td>
+            </tr>
+            <tr>
+              <td><strong>background-position:</strong> center | top | right | bottom | left | x% y%;</td>
+              <td>Establece la posición inicial de una imagen de fondo.</td>
+            </tr>
+            <tr>
+              <td><strong>background-size:</strong> auto | cover | contain | valor de ancho valor de alto;</td>
+              <td>Establece el tamaño de una imagen de fondo.</td>
+            </tr>
+            <tr>
+              <td><strong>background-attachment:</strong> scroll | fixed | local;</td>
+              <td>Establece si el fondo de un elemento se desplaza con el contenido de la página.</td>
+            </tr>
+            <tr>
+              <td><strong>background:</strong> valor de color | url('ruta/imagen.jpg') | repeat | position | size | attachment;</td>
+              <td>Propiedad abreviada para establecer todas las propiedades de fondo en una declaración.</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="">Inicio</a>
+        <hr>
+
+        <h2 id="propiedadesCssFuentes">Propiedades CSS para Fuentes</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad y Valores</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>font-style:</strong> normal | italic | oblique</td>
+              <td>Establece el estilo de la fuente (normal, cursiva o inclinada).</td>
+            </tr>
+            <tr>
+              <td><strong>font-variant:</strong> normal | small-caps</td>
+              <td>Establece si la fuente debe mostrar variantes como small-caps.</td>
+            </tr>
+            <tr>
+              <td><strong>text-transform:</strong> capitalize | uppercase | lowercase | none</td>
+              <td>Transforma el texto en mayúsculas, minúsculas, o capitalizado.</td>
+            </tr>
+            <tr>
+              <td><strong>font-size-adjust:</strong> número | none</td>
+              <td>Ajusta el tamaño de la fuente según el tamaño x de la fuente genérica.</td>
+            </tr>
+            <tr>
+              <td><strong>font:</strong> estilo tamaño/altura familia;</td>
+              <td>Propiedad abreviada para establecer todas las propiedades de fuente en una declaración.</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="">Inicio</a>
+        <hr>
+
+        <h2 id="propiedadesCssBordesMargenesContornos">Propiedades CSS para Bordes, Márgenes y Contornos</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad y Valores</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>border-width:</strong> valor | thin | medium | thick;</td>
+              <td>Establece el ancho del borde.</td>
+            </tr>
+            <tr>
+              <td><strong>border-style:</strong> none | hidden | dotted | dashed | solid | double | groove | ridge | inset | outset | initial | inherit;</td>
+              <td>Establece el estilo del borde.</td>
+            </tr>
+            <tr>
+              <td><strong>border-color:</strong> valor de color (nombre, hexadecimal, RGB, RGBA);</td>
+              <td>Establece el color del borde.</td>
+            </tr>
+            <tr>
+              <td><strong>border:</strong> ancho estilo color;</td>
+              <td>Propiedad abreviada para establecer todas las propiedades del borde en una declaración.</td>
+            </tr>
+            <tr>
+              <td><strong>margin:</strong> valor | auto;</td>
+              <td>Establece los márgenes del elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>padding:</strong> valor;</td>
+              <td>Establece el relleno interior del elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>outline-width:</strong> valor | thin | medium | thick;</td>
+              <td>Establece el ancho del contorno del elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>outline-style:</strong> none | hidden | dotted | dashed | solid | double | groove | ridge | inset | outset | initial | inherit;</td>
+              <td>Establece el estilo del contorno del elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>outline-color:</strong> valor de color (nombre, hexadecimal, RGB, RGBA);</td>
+              <td>Establece el color del contorno del elemento.</td>
+            </tr>
+            <tr>
+              <td><strong>outline:</strong> ancho estilo color;</td>
+              <td>Propiedad abreviada para establecer todas las propiedades del contorno en una declaración.</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="">Inicio</a>
+        <hr>
+
+        <h2 id="propiedadesCssListasTablas">Propiedades CSS para Listas, Tablas y Enlaces</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad y Valores</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>list-style-type:</strong> none | disc | circle | square | decimal | decimal-leading-zero | lower-roman | upper-roman | lower-greek | lower-latin | upper-latin | armenian | georgian | lower-alpha | upper-alpha | lower-roman | upper-roman | initial | inherit;</td>
+              <td>Establece el tipo de marcador de lista.</td>
+            </tr>
+            <tr>
+              <td><strong>list-style-position:</strong> inside | outside | initial | inherit;</td>
+              <td>Establece la posición del marcador de lista.</td>
+            </tr>
+            <tr>
+              <td><strong>list-style-image:</strong> url('ruta/imagen.jpg') | none | initial | inherit;</td>
+              <td>Establece una imagen como marcador de lista.</td>
+            </tr>
+            <tr>
+              <td><strong>caption-side:</strong> top | bottom | initial | inherit;</td>
+              <td>Establece la posición de la leyenda de la tabla.</td>
+            </tr>
+            <tr>
+              <td><strong>border-collapse:</strong> collapse | separate | initial | inherit;</td>
+              <td>Establece si los bordes de la tabla deben colapsarse en una sola línea o no.</td>
+            </tr>
+            <tr>
+              <td><strong>border-spacing:</strong> valor | initial | inherit;</td>
+              <td>Establece el espaciado entre las celdas de la tabla cuando la separación de bordes está establecida en "separate".</td>
+            </tr>
+            <tr>
+              <td><strong>empty-cells:</strong> show | hide | initial | inherit;</td>
+              <td>Establece si se deben mostrar o ocultar las celdas de la tabla que no contienen datos.</td>
+            </tr>
+            <tr>
+              <td><strong>text-decoration:</strong> none | underline | overline | line-through | initial | inherit;</td>
+              <td>Establece la decoración del texto, como subrayado o tachado, para enlaces.</td>
+            </tr>
+            <tr>
+              <td><strong>color:</strong> valor de color (nombre, hexadecimal, RGB, RGBA);</td>
+              <td>Establece el color del texto para enlaces.</td>
+            </tr>
+            <tr>
+              <td><strong>font-weight:</strong> normal | bold | bolder | lighter | valor numérico | initial | inherit;</td>
+              <td>Establece el peso de la fuente del texto para enlaces.</td>
+            </tr>
+            <tr>
+              <td><strong>font-style:</strong> normal | italic | oblique | initial | inherit;</td>
+              <td>Establece el estilo de la fuente (normal, cursiva o inclinada) para enlaces.</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="">Inicio</a>
+        <hr>
+
+        <h2 id="propiedadesCssSombras">Propiedades CSS para Aplicar Sombras</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad y Valores</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>box-shadow:</strong> none | valor de sombra (offset-x offset-y blur-radius spread-radius color) | initial | inherit;</td>
+              <td>Agrega una o más sombras a un elemento.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <a href="">Inicio</a>
+        <hr>
+
+        <h2 id="propiedadesCssFlexbox">Propiedades CSS para Flexbox</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Propiedad y Valores</th>
+              <th>Función</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>display:</strong> flex | inline-flex;</td>
+              <td>Define si un contenedor padre sera de bloque o de linea.</td>
+            </tr>
+            <tr>
+              <td><strong>flex-direction:</strong> row | row-reverse | column | column-reverse;</td>
+              <td>Define la dirección en la que los elementos flexibles serán colocados en el contenedor padre.</td>
+            </tr>
+            <tr>
+              <td><strong>flex-wrap:</strong> nowrap | wrap | wrap-reverse;</td>
+              <td>Define si los elementos flexibles deben forzar una sola línea o permitir múltiples líneas en su contenedor padre.</td>
+            </tr>
+            <tr>
+              <td><strong>flex-flow:</strong> flex-direction flex-wrap;</td>
+              <td>Propiedad abreviada para establecer flex-direction y flex-wrap en una sola declaración.</td>
+            </tr>
+            <tr>
+              <td><strong>justify-content:</strong> flex-start | flex-end | center | space-between | space-around | space-evenly;</td>
+              <td>Define cómo se distribuyen los elementos flexibles a lo largo del eje principal dentro del contenedor padre.</td>
+            </tr>
+            <tr>
+              <td><strong>align-items:</strong> flex-start | flex-end | center | baseline | stretch;</td>
+              <td>Define cómo se alinean los elementos flexibles en el contenedor padre en el eje transversal.</td>
+            </tr>
+            <tr>
+              <td><strong>align-content:</strong> flex-start | flex-end | center | space-between | space-around | stretch;</td>
+              <td>Define cómo se distribuyen las líneas de elementos flexibles en el contenedor cuando hay espacio adicional en el eje transversal, esta propiedad solo se utiliza cuando existen varias lineas de elementos y la propiedad flex-wrap, tiene el valor de wrap.</td>
+            </tr>
+            <tr>
+              <td><strong>order:</strong> número;</td>
+              <td>Especifica el orden que tendra un elemento (item) flexible dentro del contenedor flex.</td>
+            </tr>
+            <tr>
+              <td><strong>flex-grow:</strong> número;</td>
+              <td>Define cuánto puede crecer un elemento(item) flexible en relación con el resto de los elementos flexibles dentro del mismo contenedor.</td>
+            </tr>
+            <tr>
+              <td><strong>flex-shrink:</strong> número;</td>
+              <td>Define cuánto puede encogerse un elemento(item) flexible en relación con el resto de los elementos flexibles dentro del mismo contenedor.</td>
+            </tr>
+            <tr>
+              <td><strong>flex:</strong> flex-grow flex-shrink flex-basis;</td>
+              <td>Propiedad abreviada para establecer flex-grow, flex-shrink y flex-basis en una declaración.</td>
+            </tr>
+            <tr>
+              <td><strong>align-self:</strong> auto | flex-start | flex-end | center | baseline | stretch;</td>
+              <td>Define cómo un elemento (item) flexible se alinea dentro de su contenedor flexible.</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="">Inicio</a>
+        <hr>
+    </div>
+
+      <section class="container">
+        <h2 id="ejemplosUsoFlexbox">Ejemplos de uso de las Propiedades CSS de flexbox</h2>
+        <p>Propiedad <b>display</b> Define si un contenedor padre sera en linea o en bloque</p>
+    <table>
+        <tr>
+            <th>HTML</th>
+            <th>CSS (Flexbox)</th>
+            <th>Resultado</th>
+        </tr>
+        <tr>
+            <td>
+                <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+            </td>
+            <td>
+                <pre>
+.container {
+    display: flex;
+}
+</pre>
+            </td>
+            <td>
+                <div class="result-container">
+                    <div>Item 1</div>
+                    <div>Item 2</div>
+                    <div>Item 3</div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+            </td>
+            <td>
+                <pre>
+.container {
+    display: inline-flex;
+}
+</pre>
+            </td>
+            <td>
+                <div class="result-container" style="display: inline-flex;">
+                    <div>Item 1</div>
+                    <div>Item 2</div>
+                    <div>Item 3</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</section>
+
+   <!--  <main> -->
+        <section class="container">
+            <p>La propiedad <b>flex-direction</b> define la dirección principal en la que los elementos flexibles son colocados dentro de su contenedor padre. Puede ser: row | row-reverse | column | column-reverse
+            
+            <table>
+                <tr>
+                    <th>HTML</th>
+                    <th>CSS (Flexbox)</th>
+                    <th>Resultado</th>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    flex-direction: row;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="flex-direction: column;">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </section>
+   <!--  </main> -->
+
+    <section class="container">
+    <p>La propiedad <b>flex-wrap</b> Define si los elementos flexibles deben forzar una sola línea o permitir múltiples líneas en su contenedor padre.
+    <table>
+        <tr>
+            <th>HTML</th>
+            <th>CSS (Flexbox)</th>
+            <th>Resultado</th>
+        </tr>
+        <tr>
+            <td>
+                <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+            </td>
+            <td>
+                <pre>
+.container {
+    display: flex;
+    flex-wrap: nowrap;
+}
+</pre>
+            </td>
+            <td>
+                <div class="result-container">
+                    <div>Item 1</div>
+                    <div>Item 2</div>
+                    <div>Item 3</div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+            </td>
+            <td>
+                <pre>
+.container {
+    display: flex;
+    flex-wrap: wrap;
+}
+</pre>
+            </td>
+            <td>
+                <div class="result-container" style="flex-wrap: wrap ;">
+                    <div style="width:30%;">Item 1</div>
+                    <div style="width:30%;">Item 2</div>
+                    <div style="width:30%;">Item 3</div>
+                    <div style="width:30%;">Item 4</div>
+                   
+                </div>
+            </td>
+        </tr>
+    </table>
+</section>
+
+<section class="container">
+
+    <p>La propiedad <b> justify-content </b>Define cómo se distribuyen los elementos flexibles a lo largo del eje principal dentro del contenedor padre, si la direccion es en fila (row) los elementos se alinearan en el eje horizontal.
+    
+</section>
+
+<section class="container">
+            <table>
+                <tr>
+                    <th>HTML</th>
+                    <th>CSS (Flexbox)</th>
+                    <th>Resultado</th>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    justify-content: flex-start;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="justify-content: flex-start;">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    justify-content: flex-end;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="justify-content: flex-end;">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    justify-content: center;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="justify-content: center;">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    justify-content: space-between;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="justify-content: space-between;">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    justify-content: space-around;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="justify-content: space-around;">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="container">
+    <p>Propiedad abreviada para establecer flex-direction y flex-wrap en una sola declaración.</p>
+    <table>
+        <tr>
+            <th>HTML</th>
+            <th>CSS (Flexbox)</th>
+            <th>Resultado</th>
+        </tr>
+        <tr>
+            <td>
+                <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+            </td>
+            <td>
+                <pre>
+.container {
+    display: flex;
+    flex-flow: row nowrap;
+}
+</pre>
+            </td>
+            <td>
+                <div class="result-container">
+                    <div>Item 1</div>
+                    <div>Item 2</div>
+                    <div>Item 3</div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+            </td>
+            <td>
+                <pre>
+.container {
+    display: flex;
+    flex-flow: column wrap;
+}
+</pre>
+            </td>
+            <td>
+                <div class="result-container" style="flex-flow: column wrap;">
+                    <div>Item 1</div>
+                    <div>Item 2</div>
+                    <div>Item 3</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</section>
+
+<section class="container">
+            <p>propiedad <b> align-items </b>Define cómo se alinean los elementos flexibles del contenedor en el eje transversal, si la direccion es en fila (row) los elementos se alinearan en el eje vertical</p>
+            <table>
+                <tr>
+                    <th>HTML</th>
+                    <th>CSS (Flexbox)</th>
+                    <th>Resultado</th>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    align-items: flex-start;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="align-items: flex-start;">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    align-items: flex-end;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="align-items: flex-end;">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    align-items: center;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="align-items: center;">
+                            <div>Item 1</div>
+                            <div>Item 2</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    align-items: baseline;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="align-items: baseline;">
+                            <div>Item 1</div>
+                            <div style="font-size: 24px;">Item 2 with larger font size</div>
+                            <div>Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+                    </td>
+                    <td>
+                        <pre>
+.container {
+    display: flex;
+    align-items: stretch;
+}
+</pre>
+                    </td>
+                    <td>
+                        <div class="result-container" style="align-items: stretch;">
+                            <div style="height: 50px;">Item 1</div>
+                            <div style="height: 30px;">Item 2</div>
+                            <div style="height: 70px;">Item 3</div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="container">
+    <h2>Ejemplos de uso de la propiedad align-content</h2>
+    <p>propiedad <b> align-content</b> define cómo se distribuyen las filas de elementos flexibles en el contenedor cuando hay espacio adicional en el eje transversal, esta propiedad solo se utiliza cuando existen varias filas de elementos y la propiedad flex-wrap, tiene el valor de wrap.</p>
+    <table>
+        <tr>
+            <th>HTML</th>
+            <th>CSS (Flexbox)</th>
+            <th>Resultado</th>
+        </tr>
+        <tr>
+            <td>
+                <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+            </td>
+            <td>
+                <pre>
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+</pre>
+            </td>
+            <td>
+                <div class="result-container" style="align-content: flex-start;">
+                    <div>Item 1</div>
+                    <div>Item 2</div>
+                    <div>Item 3</div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre>
+&lt;div class="container"&gt;
+    &lt;div&gt;Item 1&lt;/div&gt;
+    &lt;div&gt;Item 2&lt;/div&gt;
+    &lt;div&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+            </td>
+            <td>
+                <pre>
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+}
+</pre>
+            </td>
+            <td>
+                <div class="result-container" style="align-content: flex-end;">
+                    <div>Item 1</div>
+                    <div>Item 2</div>
+                    <div>Item 3</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+    <a href="">Inicio</a>
+</section>
+
+
+
+
+
+
+</body>
+</html>
+
+
